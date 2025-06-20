@@ -5,7 +5,6 @@ Bijv. alles van Cosmetique Totale:
 * Veelgestelde vragen
 * Productinformatie
 * Teksten van de website
-* Trainingsteksten voor medewerkers
 
 Je zet dit bijvoorbeeld in een grote JSON-bestand, of in losse .txt bestanden, of in een vector database (zoals Pinecone, Weaviate of ChromaDB).
 
