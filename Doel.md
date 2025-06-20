@@ -1,0 +1,2 @@
+1. Doel
+Het doel is om een chatbot te maken die klanten op de website van Cosmetique Totale kan helpen met vragen over behandelingen, producten en afspraken. De chatbot moet automatisch antwoorden geven, gebaseerd op de kennis van het bedrijf, en mag geen medisch advies geven.
