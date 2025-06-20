@@ -1,3 +1,4 @@
+```
 // Imports en configuratie
 const express = require("express");
 const bodyParser = require("body-parser");
@@ -87,3 +88,4 @@ ${context}
 app.listen(3000, () => {
   console.log("Server draait op http://localhost:3000");
 });
+```
