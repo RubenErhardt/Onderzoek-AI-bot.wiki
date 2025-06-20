@@ -1,4 +1,4 @@
-4. Prompt (instructie aan de AI)
+Prompt (instructie aan de AI)
 De chatbot krijgt vooraf een vaste instructie mee, ook wel system prompt genoemd. Hierin staat wat de AI wel en niet mag doen.
 
 Voorbeeldprompt:
