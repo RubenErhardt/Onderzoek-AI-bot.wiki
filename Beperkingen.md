@@ -1,4 +1,4 @@
-5. Beperkingen
+Beperkingen
 Om te voorkomen dat de chatbot ongeschikte of gevaarlijke antwoorden geeft, worden meerdere beperkingen ingesteld:
 
 Instructie in de prompt: De AI mag geen medisch advies geven en blijft binnen het domein van huidbehandelingen, producten en intake.
