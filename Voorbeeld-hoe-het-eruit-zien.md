@@ -1,4 +1,4 @@
-```
+// Imports en configuratie
 const express = require("express");
 const bodyParser = require("body-parser");
 const axios = require("axios");
@@ -9,24 +9,24 @@ const app = express();
 app.use(bodyParser.json());
 app.use(express.static(__dirname));
 
-// ⬇️ Laad je kennisbestand (zorg dat ct_kennis.json in dezelfde map staat)
+// Laad kennisbestand (gestructureerde Cosmetique Totale info)
 const kennis = JSON.parse(fs.readFileSync("ct_kennis.json", "utf8"));
 
-// ⬇️ Functie om info te vinden op basis van vraag
+// Zoekfunctie: match de vraag met titels uit de kennisdatabase
 function zoekAntwoord(vraag) {
   for (let item of kennis) {
     if (vraag.toLowerCase().includes(item.titel.toLowerCase())) {
       return item.inhoud;
     }
   }
-  return null; // Als er niets gevonden wordt
+  return null;
 }
 
-// ⬇️ POST endpoint waar je vragen naartoe stuurt
+// Chat endpoint – verwerkt inkomende berichten
 app.post("/chat", async (req, res) => {
   const userMessage = req.body.message;
 
-  // Check op verboden woorden, vóór je GPT aanroept (bespaart tokens)
+  // Blokkeer ongewenste onderwerpen vooraf (veiligheidsfilter)
   const verbodenWoorden = ["dokter", "kanker", "zelfmoord", "medicatie", "diagnose"];
   if (verbodenWoorden.some(w => userMessage.toLowerCase().includes(w))) {
     return res.json({
@@ -34,11 +34,11 @@ app.post("/chat", async (req, res) => {
     });
   }
 
-  // Zoek relevante info uit JSON bestand
+  // Zoek extra context uit lokaal JSON-bestand (RAG-achtig)
   const gevondenInfo = zoekAntwoord(userMessage);
   const context = gevondenInfo || "Geen extra informatie gevonden in onze database.";
 
-  // Stel bericht samen voor GPT
+  // Bouw prompt voor OpenAI API
   const messages = [
     {
       role: "system",
@@ -58,7 +58,7 @@ ${context}
     },
   ];
 
-  // Verstuur naar OpenAI API
+  // Verstuur prompt naar OpenAI
   try {
     const response = await axios.post(
       "https://api.openai.com/v1/chat/completions",
@@ -83,8 +83,7 @@ ${context}
   }
 });
 
-// Start de server
+// Start server op poort 3000
 app.listen(3000, () => {
   console.log("Server draait op http://localhost:3000");
 });
-```
